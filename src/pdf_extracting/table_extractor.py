@@ -1,11 +1,11 @@
-from sys import exc_info
 import logging
 import pathlib
+
 import pdfplumber
 import polars as pl
-
 from pdfplumber.utils.exceptions import PdfminerException
 from polars.exceptions import ColumnNotFoundError
+
 from util import generators
 from util.log import log_object, log_separator
 from util.system import exit_program
@@ -13,8 +13,6 @@ from util.system import exit_program
 current_path = pathlib.Path(__file__).parent
 
 tabex_logger = generators.terminal_logger(__name__)
-
-tabex_logger.info("Imported table_extractor module\n")
 
 
 def from_sigaa_atestado_de_matricula(path: str) -> list[dict]:
@@ -67,10 +65,13 @@ def _loadtable(path: str) -> list[list[str | None]]:
         tabex_logger.info("Extracting tables from loaded page...")
         try:
             table = page.find_tables()[0].extract()
-            tabex_logger.info("Table 1 extraction successful")
-        except Exception:
-            tabex_logger.fatal("Table could not be extracted from page", exc_info=True)
+        except IndexError:
+            tabex_logger.fatal(
+                "Table could not be extracted from page. Error message follows:",
+                exc_info=True,
+            )
             exit_program(tabex_logger, 1)
+        tabex_logger.info("Table 1 extraction successful")
 
         log_object(logging.DEBUG, "Table 1:", tabex_logger, table)
 
@@ -124,7 +125,7 @@ def _get_tititups(titlelist: list[str], codelist: list[list[str]]) -> list[dict]
     return tititups
 
 
-def _del_columns_inplace(columns: list[str], df: pl.DataFrame):
+def _del_columns_inplace(columns: list[str], df: pl.DataFrame) -> None:
     tabex_logger.info("Droping unnecessary columns...")
 
     for column in columns:
@@ -138,4 +139,4 @@ def _del_columns_inplace(columns: list[str], df: pl.DataFrame):
 
 
 if __name__ == "__main__":
-    from_sigaa_atestado_de_matricula(str(current_path / "sigaa.pdf"))
+    from_sigaa_atestado_de_matricula(str(current_path / "test.pdf"))
