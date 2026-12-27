@@ -1,32 +1,34 @@
+import json
 import logging
 import random
-import json
 import zipfile
 
 from core.card import Card
-from util.definitions import terminal_handler, DATA_PATH
+from util.definitions import DATA_PATH
+from util.generators import terminal_logger
+from util.log import log_object
 
 colors_path = DATA_PATH / "colors.json"
 
-col_logger = logging.getLogger(__name__)
-col_logger.setLevel(logging.DEBUG)
-col_logger.addHandler(terminal_handler)
-
-col_logger.info("colorizer module imported")
+col_logger = terminal_logger(__name__)
 
 if not colors_path.exists():
-    col_logger.error("Default colors file was not found")
-    raise FileNotFoundError("Default colors file was not found")
+    col_logger.warning(
+        "Default colors file was not found. User must load their own colors file"
+    )
+    raise FileNotFoundError(
+        "Default colors file was not found. Specify a new path or add missing file"
+    )
 
+col_logger.info("Loading default colors json...")
 try:
-    col_logger.info("Loading default colors json...")
     with open(colors_path) as colors_file:
         default_colors: dict = json.load(colors_file)
-    col_logger.info("Loading succeded")
-    col_logger.info(f"Default colors: {default_colors}")
+    col_logger.info("Default colors load successful")
+    log_object(logging.DEBUG, "Default colors:", col_logger, default_colors)
 except Exception:
     col_logger.exception(
-        "Default colors json could not be loaded\nError message follows:"
+        "Default colors json could not be loaded. Error message follows:"
     )
 
 
