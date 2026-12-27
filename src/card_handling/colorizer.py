@@ -4,7 +4,6 @@ import json
 import zipfile
 
 from core.card import Card
-from card_handling import converter
 from util.definitions import terminal_handler, DATA_PATH
 
 colors_path = DATA_PATH / "colors.json"
@@ -79,25 +78,25 @@ def colorize_card(
     card: Card, color_pair: tuple[str, str] = ("#f37553", "#dff9f3")
 ) -> Card:
 
-    card.bg, card.fg = color_pair
+    card["bg"], card["fg"] = color_pair
 
     return card
 
 
-def colorize_dict(
-    classdict: dict, color_pair: tuple[str, str] = ("#f37553", "#dff9f3")
-) -> dict:
-
-    classdict["bg"], classdict["fg"] = color_pair
-
-    return classdict
+# def colorize_dict(
+#     classdict: dict, color_pair: tuple[str, str] = ("#f37553", "#dff9f3")
+# ) -> dict:
+#
+#     classdict["bg"], classdict["fg"] = color_pair
+#
+#     return classdict
 
 
 def colorize_json(
     filepath: str, color_pair: tuple[str, str] = ("#f37553", "#dff9f3")
 ) -> dict:
     with open(filepath, "r") as class_json:
-        colorized_dict: dict = json.load(class_json)
+        colorized_dict: Card = json.load(class_json)
 
         colorized_dict["bg"], colorized_dict["fg"] = color_pair
 
@@ -135,10 +134,10 @@ def colorize_cardtable(
     return colorized_cardtable
 
 
-def zip_to_dictlist(
+def zip_to_cardlist(
     path_to_zip: str, colors: dict[str, list[str]] = default_colors
-) -> list[dict]:
-    colored_tables: list[dict] = []
+) -> list[Card]:
+    colored_tables: list[Card] = []
     used_backgrounds: set[str] = set()
 
     with zipfile.ZipFile(path_to_zip, "r") as zip:
@@ -150,15 +149,15 @@ def zip_to_dictlist(
 
                 color_pair = generate_color_pair(colors, used_backgrounds)
 
-                colorized = colorize_dict(curr_card, color_pair)
+                colorized = colorize_card(curr_card, color_pair)
 
                 colored_tables.append(colorized)
 
     return colored_tables
 
 
-def zip_to_cardlist(path_to_zip: str) -> list[Card]:
-    colored_dicts = zip_to_dictlist(path_to_zip)
-    colored_cards = converter.dictlist_to_cardlist(colored_dicts)
-
-    return colored_cards
+# def zip_to_cardlist(path_to_zip: str) -> list[Card]:
+#     colored_dicts = zip_to_dictlist(path_to_zip)
+#     colored_cards = converter.dictlist_to_cardlist(colored_dicts)
+#
+#     return colored_cards

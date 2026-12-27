@@ -6,9 +6,9 @@ from util.definitions import DATA_PATH
 
 
 def to_card(time_code: str, title: str) -> Card:
-    card_info = {"title": title, "days_week": [], "shift": "", "times": []}
+    card_info: Card = {"title": title, "days_week": [], "shift": "", "times": []}
 
-    code_info = list(
+    code_info: list[str] = list(
         filter(lambda x: x != "", re.split(r"([1-7]+)([A-Z])([0-9]+)", time_code))
     )
 
@@ -29,9 +29,7 @@ def to_card(time_code: str, title: str) -> Card:
         for tm in code_info[2]:
             card_info["times"].append(class_times[code_info[1]][int(tm) - 1])
 
-    class_card = Card(card_info)
-
-    return class_card
+    return card_info
 
 
 def list_to_classcards(time_codes: list[str], title: str) -> list[Card]:
