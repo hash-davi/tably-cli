@@ -7,5 +7,6 @@ terminal_formatter = logging.Formatter(
 )
 terminal_handler.setFormatter(terminal_formatter)
 
-ROOT_PATH = pathlib.Path(__name__).parent.parent.parent
+ROOT_PATH = pathlib.Path(__file__).parent.parent.parent
 DATA_PATH = ROOT_PATH / "data/"
+OUTPUT_PATH = ROOT_PATH / "out/"

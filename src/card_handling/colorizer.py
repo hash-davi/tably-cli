@@ -17,7 +17,7 @@ if not colors_path.exists():
         "Default colors file was not found. User must load their own colors file"
     )
     raise FileNotFoundError(
-        "Default colors file was not found. Specify a new path or add missing file"
+        f"Default colors file was not found at {colors_path}. Specify a new path or add missing file"
     )
 
 col_logger.info("Loading default colors json...")

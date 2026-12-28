@@ -1,4 +1,5 @@
 import itertools
+import logging
 import json
 import pathlib
 import shutil
@@ -6,6 +7,7 @@ import tempfile
 
 from core.card import Card
 from util.generators import terminal_logger
+from util.log import log_object, log_separator
 
 current_path = pathlib.Path(__file__).parent
 
@@ -67,22 +69,22 @@ def cardtable_to_jsontable(
     filename = "cards"
     workpath = output_path + f"/{filename}.json"
 
-    exp_logger.info(f"{'-' * 20}")
+    log_separator(exp_logger, 20)
     exp_logger.info(f"Output path is set to {workpath}")
 
-    exp_logger.info("Flattening cardtable...")
     cardlist = list(itertools.chain.from_iterable(cardtable))
-    exp_logger.info("Flattening succeded")
+    log_object(logging.DEBUG, "Cardlist flattened:", exp_logger, cardlist)
 
     exp_logger.info("Creating jsontable...")
     try:
         with open(workpath, "w") as jsontable:
             json.dump(cardlist, jsontable)
-        exp_logger.info("Jsontable creation successful")
+        exp_logger.info(f"Jsontable created at {workpath}")
+        log_separator(exp_logger, 20)
 
         return workpath
     except Exception:
         exp_logger.exception("Jsontable was not created. Error message follows:")
-    exp_logger.info(f"{'-' * 20}\n")
+    log_separator(exp_logger, 20)
 
     return None
