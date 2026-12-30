@@ -1,10 +1,11 @@
 [project]
-name = "regex-tests"
-version = "0.1.0"
-description = "Add your description here"
+name = "tably-cli"
+version = "0.2.0"
+description = "A cli tool to generate pretty tables from your sigaa classes"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
+    "click>=8.5.1",
     "pdfplumber>=0.11.11",
     "polars>=2.2.0",
     "setuptools>=84.2.1",

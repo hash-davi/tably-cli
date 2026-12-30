@@ -18,4 +18,7 @@ def from_pdf(input_path: pathlib.Path, output: pathlib.Path):
         colorized_cardtable, str(ROOT_PATH / "time_tables/")
     )
 
-    typst.compile(str(ROOT_PATH / "main.typ"), str(output_path))
+    try:
+        typst.compile(ROOT_PATH / "main.typ", output_path)
+    except FileNotFoundError as e:
+        print(e)
