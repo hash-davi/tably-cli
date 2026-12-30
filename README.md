@@ -1,3 +1,3 @@
 # tably-cli
 
-A cli tool to some of your time tabling needs.
+A cli tool to generate pretty time tables from your sigaa classes.

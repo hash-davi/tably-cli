@@ -1,7 +1,7 @@
 [project]
 name = "tably-cli"
 version = "0.2.0"
-description = "A cli tool to generate pretty tables from your sigaa classes"
+description = "A cli tool to generate pretty time tables from your sigaa classes"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
