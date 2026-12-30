@@ -1,1 +1,1 @@
-# sigaa-to-table
+# tably-cli

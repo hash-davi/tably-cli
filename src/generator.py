@@ -1,14 +1,14 @@
-import pathlib
+from pathlib import Path
 
 import typst
 
 from card_handling import colorizer, exporter, extractor
 from pdf_extracting import table_extractor
-from util.definitions import ROOT_PATH, OUTPUT_PATH
+from util.definitions import ROOT_PATH
 
 
-def from_pdf(input_path: pathlib.Path, output: pathlib.Path):
-    output_path = OUTPUT_PATH / output
+def from_pdf(input_path: Path, output: Path):
+    output_path = output
 
     infolist = table_extractor.from_sigaa_atestado_de_matricula(str(input_path))
     cardtable = extractor.dict_to_cardtable(infolist)
@@ -18,7 +18,4 @@ def from_pdf(input_path: pathlib.Path, output: pathlib.Path):
         colorized_cardtable, str(ROOT_PATH / "time_tables/")
     )
 
-    try:
-        typst.compile(ROOT_PATH / "main.typ", output_path)
-    except FileNotFoundError as e:
-        print(e)
+    typst.compile(ROOT_PATH / "main.typ", output_path)
