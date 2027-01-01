@@ -12,6 +12,9 @@ dependencies = [
     "typst>=0.15.2",
 ]
 
+[project.scripts]
+tably = "main:main"
+
 [build-system]
 requires = ["setuptools>=84.2.1"]
 build-backend = "setuptools.build_meta"
