@@ -1,11 +1,11 @@
-import time
 import sys
+import time
 from pathlib import Path
 
 import click
 
 import generator
-from util import validation
+from util.validation import _validate_input, _validate_output
 
 
 @click.command()
@@ -22,13 +22,13 @@ def create(input_file, output_file):
     output_path = Path(output_file)
 
     try:
-        input_path: Path = validation._validate_input(input_file)
+        input_path: Path = _validate_input(input_file)
     except Exception as e:
         click.echo(e)
         sys.exit(1)
 
     try:
-        output_path: Path = validation._validate_output(output_file)
+        output_path: Path = _validate_output(output_file)
     except Exception as e:
         click.echo(e)
         sys.exit(1)
